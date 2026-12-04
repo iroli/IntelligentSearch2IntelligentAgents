@@ -1,0 +1,5 @@
+.env
+.goose/
+runs/
+__pycache__/
+.tools/
