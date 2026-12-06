@@ -14,7 +14,7 @@
 исправить ответ, не больше двух раз. Это простейшая форма схемы Reflexion [Shinn и др. 2023].
 
 Модель по умолчанию: заглушка. План вызовов и тексты ответов записаны заранее, инструменты и проверка работают
-по-настоящему. Ключ --llm берёт модель практикума 2 (practice_2/agent/llm_p2.py, ключ в practice_2/agent/.env) и тратит токены.
+по-настоящему. Ключ --llm берёт модель практикума 2 (lecture_9/agent/llm_p2.py, ключ в lecture_9/agent/.env) и тратит токены.
 
 Запуск: python3 scripts/agent_l8.py            сценарии на заглушке → runs/agent_l8_заглушка.txt, data/agent_l8_numbers.json
         python3 scripts/agent_l8.py errors     ошибки инструментов → data/tool_errors.json
@@ -368,7 +368,7 @@ def main():
         tool_errors()
         return
     if "--llm" in args:
-        sys.path.insert(0, str(ROOT.parent / "practice_2" / "agent"))
+        sys.path.insert(0, str(ROOT.parent / "lecture_9" / "agent"))
         from llm_p2 import pick_llm
         llm, label = pick_llm()
         make = lambda steps: llm

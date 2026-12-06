@@ -24,7 +24,7 @@ import argparse, importlib.util, json, os, pathlib, re, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-P2 = ROOT.parent / "practice_2" / "agent"
+P2 = ROOT.parent / "lecture_9" / "agent"
 for p in (str(HERE), str(P2)):
     if p not in sys.path:
         sys.path.insert(0, p)

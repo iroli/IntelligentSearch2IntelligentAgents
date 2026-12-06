@@ -73,10 +73,10 @@ print(json.dumps(a.sparql_query('SELECT ?x WHERE { ?x :секундант :Он�
 
 Эти четыре вызова работают без модели BGE-M3. Вызовы `hybrid_search` и `search_vectors` на новом запросе загрузят модель `BAAI/bge-m3` из кэша Hugging Face: нужен пакет `sentence-transformers`, первая загрузка на процессоре занимает время.
 
-**С настоящей моделью.** Модель подключается так же, как в практикуме 2: файл `../practice_2/agent/.env` по образцу `.env.example` или запущенная Ollama. Сначала проверить, что модель доступна:
+**С настоящей моделью.** Модель подключается так же, как в практикуме 2: файл `../lecture_9/agent/.env` по образцу `.env.example` или запущенная Ollama. Сначала проверить, что модель доступна:
 
 ```bash
-cd ../practice_2/agent && python3 ask.py --status && cd ../../lecture_8
+cd ../lecture_9/agent && python3 ask.py --status && cd ../../lecture_8
 python3 scripts/agent_l8.py --llm                         # модель сама выбирает инструменты
 LLM_BACKEND=ollama python3 scripts/agent_l8.py --llm      # локальная модель вместо облачной
 ```
@@ -87,7 +87,7 @@ LLM_BACKEND=ollama python3 scripts/agent_l8.py --llm      # локальная �
 |---|---|
 | `ModuleNotFoundError` | запускать из папки `lecture_8`, поставить недостающий пакет |
 | долгое ожидание на своём запросе | загружается модель BGE-M3; запросы из выборок идут без неё |
-| `--llm` падает с ошибкой | нет ключа и Ollama не отвечает: `python3 ask.py --status` в `../practice_2/agent` |
+| `--llm` падает с ошибкой | нет ключа и Ollama не отвечает: `python3 ask.py --status` в `../lecture_9/agent` |
 
 ## Порядок работы
 
