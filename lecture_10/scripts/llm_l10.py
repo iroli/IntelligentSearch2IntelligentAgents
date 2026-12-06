@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Модель Яндекса для опытов лекции 10 «Память агентов и управление контекстом»: вызов с инструментами, кэш, журнал.
 
-Устроен как agent_patterns/scripts/llm_ap.py. Ключ, каталог и модель берутся из practice_2/agent/.env (YANDEX_CLOUD_API_KEY,
+Устроен как agent_patterns/scripts/llm_ap.py. Ключ, каталог и модель берутся из lecture_9/agent/.env (YANDEX_CLOUD_API_KEY,
 YANDEX_CLOUD_FOLDER, YANDEX_CLOUD_MODEL), ключ никуда не копируется. Каждый ответ сохраняется в data/llm_cache.json
 под хэшем запроса вместе с расходом: повторный прогон берёт ответ и расход из кэша и токенов не тратит.
 Расход настоящих вызовов дописывается в data/llm_log.jsonl с меткой этапа.
@@ -10,7 +10,7 @@ YANDEX_CLOUD_FOLDER, YANDEX_CLOUD_MODEL), ключ никуда не копир�
   LIMIT   потолок расхода всех опытов лекции (70 000 токенов запроса и ответа по журналу): вызов, после которого
           журнал может перейти потолок, не выполняется, вызывающий получает BudgetExceeded.
   L10_OFFLINE=1 в окружении запрещает настоящие вызовы: блокнот и проверки работают только по кэшу.
-Вызовы, которые yandexgpt-5.1 пишет текстом с меткой [TOOL_CALL_START], разбирает text_calls из practice_2/agent/llm_p2.py.
+Вызовы, которые yandexgpt-5.1 пишет текстом с меткой [TOOL_CALL_START], разбирает text_calls из lecture_9/agent/llm_p2.py.
 """
 import hashlib, json, os, pathlib, sys, time
 
@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CACHE = DATA / "llm_cache.json"
 LOG = DATA / "llm_log.jsonl"
-P2 = ROOT.parent / "practice_2" / "agent"
+P2 = ROOT.parent / "lecture_9" / "agent"
 ENV = P2 / ".env"
 sys.path.insert(0, str(P2))
 from llm_p2 import clean, text_calls, TOOL_MARK  # noqa: E402

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Агент редактора из практикума 2 с памятью: рабочий контекст под бюджетом и долговременная память между сессиями.
 
-Основа: цикл ReAct практикума 2 (practice_2/agent/agent_core.py), инструменты над положением о статьях и журналом рецензий
-(practice_2/agent/tools_editor.py), проверка ответа приложением (practice_2/agent/verify.py). Сторонних библиотек памяти нет.
+Основа: цикл ReAct практикума 2 (lecture_9/agent/agent_core.py), инструменты над положением о статьях и журналом рецензий
+(lecture_9/agent/tools_editor.py), проверка ответа приложением (lecture_9/agent/verify.py). Сторонних библиотек памяти нет.
 
 Рабочий контекст (WorkingContext). Приложение хранит историю разговора по ходам: вопрос пользователя, вызовы
 инструментов с результатами, ответ. Перед каждым ходом приложение оценивает размер истории в токенах (est_tokens) и,
@@ -31,7 +31,7 @@ import json, math, pathlib, re, sys, time
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-P2 = ROOT.parent / "practice_2" / "agent"
+P2 = ROOT.parent / "lecture_9" / "agent"
 for p in (str(HERE), str(P2)):
     if p not in sys.path:
         sys.path.insert(0, p)
