@@ -2,6 +2,8 @@
 
 **Edge D. и др. From Local to Global: A Graph RAG Approach to Query-Focused Summarization.** arXiv:2404.16130, 2024. https://arxiv.org/abs/2404.16130
 
+Файл: `Edge_et_al_2024_GraphRAG_From_Local_to_Global_arXiv_2404.16130.pdf`.
+
 Читать разделы 1 и 2. В них описано:
 
 - зачем граф нужен глобальным вопросам ко всему корпусу;
