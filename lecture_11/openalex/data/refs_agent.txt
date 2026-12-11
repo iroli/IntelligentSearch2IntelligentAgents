@@ -1,0 +1,54 @@
+
+    __( O)>  ● new session · openai ai-pro
+   \____)    20261130_1 · …/l12/run1
+     L L     goose is ready
+Читаю refs.md.
+  ────────────────────────────────────────
+  ▸ shell
+    command: cat refs.md
+
+1. T. Hubert et al. Olympiad-level formal mathematical reasoning with reinforcement learning. Nature, 2025. doi:10.1038/s41586-025-09833-y
+2. Y. Du et al. Improving factuality and reasoning in language models through multiagent debate. doi:10.48550/arxiv.2305.14325
+3. A. Petrov, L. Chen. Formal proofs of binomial identities with large language models. Journal of Automated Reasoning, 2024. doi:10.1007/s10817-024-09999-1
+4. H. Wang et al. LEGO-Prover: neural theorem proving with growing libraries. doi:10.48550/arxiv.2405.14333Проверяю каждую ссылку.
+  ────────────────────────────────────────
+  ▸ check_reference python3
+    doi: 10.1038/s41586-025-09833-y
+    title: Olympiad-level formal mathematical reasoning with reinforcement learning
+
+  ────────────────────────────────────────
+  ▸ check_reference python3
+    doi: 10.48550/arxiv.2305.14325
+    title: Improving factuality and reasoning in language models through multiagent debate
+
+  ────────────────────────────────────────
+  ▸ check_reference python3
+    doi: 10.1007/s10817-024-09999-1
+    title: Formal proofs of binomial identities with large language models
+
+  ────────────────────────────────────────
+  ▸ check_reference python3
+    doi: 10.48550/arxiv.2405.14333
+    title: LEGO-Prover: neural theorem proving with growing libraries
+
+| № | Вердикт | Что исправить |
+|---|---------|---------------|
+| 1 | ✅ OK | — |
+| 2 | ⚠️ Частично OK | DOI и название верны, но работа опубликована на ICML 2024, а не только как arXiv — указать «ICML 2024» |
+| 3 | ❌ Не найдена | DOI 10.1007/s10817-024-09999-1 не существует в OpenAlex — вероятно, вымышленная ссылка; найти реальный источник или удалить |
+| 4 | ❌ Название не совпадает | DOI 10.48550/arxiv.2405.14333 — это DeepSeek-Prover (Xin et al.); LEGO-Prover — другой arXiv (2303.05771), исправить DOI или название |
+
+  ─── AI4Science ───────────────────────────────────────────────
+    ИИ-ассистент исследователя
+    Инференс  →  Контекст  →  Верификация
+  ─────────────────────────────────────────────────────────────
+    Модель:    ai-pro (OpenAI-совместимый шлюз)
+    Контекст:  1M токенов, сжатие истории при 99k
+    Режим:     auto
+    Lean 4:    подключён (https://scilibai.ru/grag)
+    Бюджет:    0 / 3,000,000 токенов сегодня
+  ─────────────────────────────────────────────────────────────
+    Факультатив ОКТЧ МФТИ 2026
+    Модель:    /model <алиас> — ai-pro local-agent
+    Команды:   /status  /mode <режим>  /plan <задача>  /compact  /help  /exit
+

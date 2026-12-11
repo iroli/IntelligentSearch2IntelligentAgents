@@ -5,3 +5,5 @@ __pycache__/
 runs/
 *.log
 !lecture_10/runs/
+!lecture_11/runs/
+!lecture_11/openalex/data/refs_exchange.log
