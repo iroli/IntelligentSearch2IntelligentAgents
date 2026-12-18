@@ -1,0 +1,9 @@
+{
+ "source": "Гарри Поттер вики, https://harrypotter.fandom.com/ru",
+ "license": "CC BY-SA 3.0",
+ "fetched": "2026-12-18",
+ "chapters": 199,
+ "articles": 1413,
+ "built_from": "fetch_wiki.py",
+ "note": "цитаты из книг исключены"
+}
