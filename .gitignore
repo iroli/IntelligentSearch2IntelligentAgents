@@ -7,3 +7,8 @@ runs/
 !lecture_10/runs/
 !lecture_11/runs/
 !lecture_11/openalex/data/refs_exchange.log
+!lecture_12/runs/
+lecture_12/data/wiki_raw/
+lecture_12/obsidian_vault/
+lecture_12/.goose/
+.env

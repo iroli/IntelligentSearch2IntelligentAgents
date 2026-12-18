@@ -1,0 +1,148 @@
+@prefix hp:   <http://kurs.vmk.msu/hp#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Онтология мира книг о Гарри Поттере для практикума 3.
+# Данные: русская «Гарри Поттер вики» (harrypotter.fandom.com/ru), лицензия CC BY-SA 3.0; имена по переводу «Росмэн».
+
+hp: a owl:Ontology ;
+    rdfs:label "Мир книг о Гарри Поттере"@ru ;
+    rdfs:comment "Классы и свойства для графа знаний: персонажи, факультеты, организации, семьи, места, предметы, заклинания, романы и главы."@ru .
+
+#################### классы
+
+hp:Сущность a owl:Class ; rdfs:label "Сущность"@ru ;
+    rdfs:comment "Всё, о чём есть статья вики: персонаж, место, предмет, организация, понятие."@ru .
+
+hp:Персонаж a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Персонаж"@ru .
+hp:Животное a owl:Class ; rdfs:subClassOf hp:Персонаж ; rdfs:label "Животное"@ru ;
+    rdfs:comment "Отдельное животное с именем: Хедвиг, Клык, Короста."@ru .
+hp:ВидСущества a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Вид существа"@ru ;
+    rdfs:comment "Вид живых существ: человек, кентавр, гоблин, акромантул."@ru .
+hp:Факультет a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Факультет"@ru .
+hp:Организация a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Организация"@ru .
+hp:Команда a owl:Class ; rdfs:subClassOf hp:Организация ; rdfs:label "Команда"@ru .
+hp:Школа a owl:Class ; rdfs:subClassOf hp:Организация ; rdfs:label "Школа"@ru .
+hp:Семья a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Семья"@ru .
+hp:Место a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Место"@ru .
+hp:Здание a owl:Class ; rdfs:subClassOf hp:Место ; rdfs:label "Здание"@ru .
+hp:Помещение a owl:Class ; rdfs:subClassOf hp:Место ; rdfs:label "Помещение"@ru .
+hp:Предмет a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Предмет"@ru .
+hp:ВолшебнаяПалочка a owl:Class ; rdfs:subClassOf hp:Предмет ; rdfs:label "Волшебная палочка"@ru .
+hp:Метла a owl:Class ; rdfs:subClassOf hp:Предмет ; rdfs:label "Метла"@ru .
+hp:Крестраж a owl:Class ; rdfs:subClassOf hp:Предмет ; rdfs:label "Крестраж"@ru .
+hp:Растение a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Растение"@ru .
+hp:Заклинание a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Заклинание"@ru .
+hp:Зелье a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Зелье"@ru .
+hp:УчебнаяДисциплина a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Учебная дисциплина"@ru .
+hp:Событие a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Событие"@ru .
+hp:Книга a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Книга внутри мира"@ru ;
+    rdfs:comment "Книга, которая существует в мире романов: учебник, справочник."@ru .
+hp:Понятие a owl:Class ; rdfs:subClassOf hp:Сущность ; rdfs:label "Понятие"@ru .
+hp:Роман a owl:Class ; rdfs:label "Роман"@ru ; rdfs:comment "Один из семи романов серии."@ru .
+hp:Глава a owl:Class ; rdfs:label "Глава"@ru .
+hp:СтатусКрови a owl:Class ; rdfs:label "Статус крови"@ru .
+
+[] a owl:AllDisjointClasses ; owl:members ( hp:Персонаж hp:Место hp:Предмет hp:Организация hp:Семья hp:Факультет hp:Заклинание hp:Зелье hp:ВидСущества ) .
+[] a owl:AllDisjointClasses ; owl:members ( hp:Сущность hp:Роман hp:Глава hp:СтатусКрови ) .
+
+#################### статусы крови
+
+hp:Кровь_чистокровный a hp:СтатусКрови ; rdfs:label "Чистокровный"@ru .
+hp:Кровь_полукровка a hp:СтатусКрови ; rdfs:label "Полукровка"@ru .
+hp:Кровь_маглорождённый a hp:СтатусКрови ; rdfs:label "Маглорождённый"@ru .
+hp:Кровь_магл a hp:СтатусКрови ; rdfs:label "Магл"@ru .
+[] a owl:AllDifferent ; owl:distinctMembers ( hp:Кровь_чистокровный hp:Кровь_полукровка hp:Кровь_маглорождённый hp:Кровь_магл ) .
+
+#################### свойства: персонажи
+
+hp:учился_на_факультете a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "учился на факультете"@ru ; rdfs:domain hp:Персонаж ; rdfs:range hp:Факультет .
+hp:член_организации a owl:ObjectProperty ; rdfs:label "член организации"@ru ;
+    rdfs:domain hp:Персонаж ; rdfs:range hp:Организация .
+hp:член_семьи a owl:ObjectProperty ; rdfs:label "член семьи"@ru ; rdfs:domain hp:Персонаж ; rdfs:range hp:Семья .
+hp:статус_крови a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "статус крови"@ru ;
+    rdfs:domain hp:Персонаж ; rdfs:range hp:СтатусКрови .
+hp:вид a owl:ObjectProperty ; rdfs:label "вид"@ru ; rdfs:domain hp:Персонаж ; rdfs:range hp:ВидСущества .
+hp:владеет a owl:ObjectProperty ; rdfs:label "владеет"@ru ; rdfs:domain hp:Персонаж ; rdfs:range hp:Предмет ;
+    owl:inverseOf hp:владелец .
+hp:владелец a owl:ObjectProperty ; rdfs:label "владелец"@ru .
+
+hp:родитель a owl:ObjectProperty , owl:IrreflexiveProperty ; rdfs:label "родитель"@ru ;
+    rdfs:domain hp:Персонаж ; rdfs:range hp:Персонаж ; rdfs:subPropertyOf hp:предок .
+hp:ребёнок a owl:ObjectProperty ; rdfs:label "ребёнок"@ru ; owl:inverseOf hp:родитель .
+hp:предок a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:label "предок"@ru .
+hp:дед_или_бабушка a owl:ObjectProperty ; rdfs:label "дедушка или бабушка"@ru ;
+    owl:propertyChainAxiom ( hp:родитель hp:родитель ) .
+hp:супруг a owl:ObjectProperty , owl:SymmetricProperty , owl:IrreflexiveProperty ; rdfs:label "супруг"@ru ;
+    rdfs:domain hp:Персонаж ; rdfs:range hp:Персонаж .
+hp:брат_или_сестра a owl:ObjectProperty , owl:SymmetricProperty , owl:IrreflexiveProperty ;
+    rdfs:label "брат или сестра"@ru ; rdfs:domain hp:Персонаж ; rdfs:range hp:Персонаж .
+
+#################### свойства: факультеты, организации, места
+
+hp:основатель a owl:ObjectProperty ; rdfs:label "основатель"@ru ; rdfs:range hp:Персонаж .
+hp:декан a owl:ObjectProperty ; rdfs:label "декан"@ru ; rdfs:domain hp:Факультет ; rdfs:range hp:Персонаж .
+hp:привидение_факультета a owl:ObjectProperty ; rdfs:label "привидение факультета"@ru ;
+    rdfs:domain hp:Факультет ; rdfs:range hp:Персонаж .
+hp:гостиная a owl:ObjectProperty ; rdfs:label "гостиная"@ru ; rdfs:domain hp:Факультет ; rdfs:range hp:Место .
+hp:входит_в a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:label "входит в"@ru ;
+    rdfs:comment "Организация входит в более крупную: отдел в министерство."@ru .
+hp:находится_в a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:label "находится в"@ru ;
+    rdfs:domain hp:Место ; rdfs:range hp:Место .
+hp:штаб a owl:ObjectProperty ; rdfs:label "штаб-квартира"@ru ; rdfs:domain hp:Организация ; rdfs:range hp:Место .
+hp:изобретатель a owl:ObjectProperty ; rdfs:label "изобретатель"@ru ; rdfs:range hp:Персонаж .
+
+#################### свойства: романы и главы
+
+hp:глава_романа a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "глава романа"@ru ;
+    rdfs:domain hp:Глава ; rdfs:range hp:Роман .
+hp:действует_в a owl:ObjectProperty ; rdfs:label "действует в главе"@ru ; rdfs:domain hp:Сущность ; rdfs:range hp:Глава ;
+    rdfs:subPropertyOf hp:появляется_в .
+hp:упоминается_в a owl:ObjectProperty ; rdfs:label "упоминается в главе"@ru ; rdfs:domain hp:Сущность ; rdfs:range hp:Глава ;
+    rdfs:subPropertyOf hp:появляется_в .
+hp:появляется_в a owl:ObjectProperty ; rdfs:label "появляется в главе"@ru .
+hp:действует_в_романе a owl:ObjectProperty ; rdfs:label "действует в романе"@ru ;
+    owl:propertyChainAxiom ( hp:действует_в hp:глава_романа ) .
+hp:ссылается_на a owl:ObjectProperty ; rdfs:label "ссылается на"@ru ;
+    rdfs:comment "В статье о сущности есть ссылка на другую сущность."@ru .
+
+#################### данные
+
+hp:номер a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "номер"@ru ; rdfs:range xsd:integer .
+hp:год_издания a owl:DatatypeProperty ; rdfs:label "год издания"@ru ; rdfs:domain hp:Роман ; rdfs:range xsd:integer .
+hp:пол a owl:DatatypeProperty ; rdfs:label "пол"@ru ; rdfs:domain hp:Персонаж ; rdfs:range xsd:string .
+hp:родился a owl:DatatypeProperty ; rdfs:label "родился"@ru ; rdfs:range xsd:string .
+hp:умер a owl:DatatypeProperty ; rdfs:label "умер"@ru ; rdfs:range xsd:string .
+hp:формула a owl:DatatypeProperty ; rdfs:label "формула заклинания"@ru ; rdfs:domain hp:Заклинание .
+hp:эффект a owl:DatatypeProperty ; rdfs:label "эффект"@ru .
+hp:патронус a owl:DatatypeProperty ; rdfs:label "патронус"@ru ; rdfs:domain hp:Персонаж .
+hp:источник a owl:AnnotationProperty ; rdfs:label "источник"@ru ; rdfs:comment "Адрес статьи вики."@ru .
+hp:правка a owl:AnnotationProperty ; rdfs:label "номер правки"@ru .
+
+#################### определяемые классы для машины вывода
+
+hp:Гриффиндорец a owl:Class ; rdfs:label "Гриффиндорец"@ru ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty hp:учился_на_факультете ; owl:hasValue hp:Гриффиндор ] .
+hp:Слизеринец a owl:Class ; rdfs:label "Слизеринец"@ru ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty hp:учился_на_факультете ; owl:hasValue hp:Слизерин ] .
+hp:Когтевранец a owl:Class ; rdfs:label "Когтевранец"@ru ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty hp:учился_на_факультете ; owl:hasValue hp:Когтевран ] .
+hp:Пуффендуец a owl:Class ; rdfs:label "Пуффендуец"@ru ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty hp:учился_на_факультете ; owl:hasValue hp:Пуффендуй ] .
+hp:ПожирательСмерти a owl:Class ; rdfs:label "Пожиратель смерти"@ru ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty hp:член_организации ; owl:hasValue hp:Пожиратели_смерти ] .
+hp:ЧленОрденаФеникса a owl:Class ; rdfs:label "Член Ордена Феникса"@ru ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty hp:член_организации ; owl:hasValue hp:Орден_Феникса ] .
+hp:Родитель a owl:Class ; rdfs:label "Родитель"@ru ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty hp:ребёнок ; owl:someValuesFrom hp:Персонаж ] .
+
+hp:Гриффиндор a hp:Факультет .
+hp:Слизерин a hp:Факультет .
+hp:Когтевран a hp:Факультет .
+hp:Пуффендуй a hp:Факультет .
+[] a owl:AllDifferent ; owl:distinctMembers ( hp:Гриффиндор hp:Слизерин hp:Когтевран hp:Пуффендуй ) .
+hp:Пожиратели_смерти a hp:Организация .
+hp:Орден_Феникса a hp:Организация .

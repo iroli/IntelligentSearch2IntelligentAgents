@@ -1,0 +1,44 @@
+@prefix hp:   <http://kurs.vmk.msu/hp#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Формы SHACL для графа практикума 3: проверка в замкнутом мире, чего нет в графе, того нет.
+
+hp:ФормаПерсонажа a sh:NodeShape ;
+    sh:targetClass hp:Персонаж ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "у персонажа одно основное имя" ] ;
+    sh:property [ sh:path hp:учился_на_факультете ; sh:maxCount 1 ; sh:class hp:Факультет ;
+                  sh:message "персонаж учился не более чем на одном факультете" ] ;
+    sh:property [ sh:path hp:статус_крови ; sh:maxCount 1 ;
+                  sh:in ( hp:Кровь_чистокровный hp:Кровь_полукровка hp:Кровь_маглорождённый hp:Кровь_магл ) ;
+                  sh:message "статус крови — одно из четырёх значений" ] ;
+    sh:property [ sh:path hp:родитель ; sh:maxCount 2 ; sh:class hp:Персонаж ;
+                  sh:message "у персонажа не больше двух родителей" ] ;
+    sh:property [ sh:path hp:пол ; sh:maxCount 1 ; sh:in ( "Мужской" "Женский" ) ] .
+
+hp:ФормаГлавы a sh:NodeShape ;
+    sh:targetClass hp:Глава ;
+    sh:property [ sh:path hp:номер ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:minInclusive 1 ; sh:maxInclusive 38 ; sh:message "номер главы от 1 до 38" ] ;
+    sh:property [ sh:path hp:глава_романа ; sh:minCount 1 ; sh:maxCount 1 ; sh:class hp:Роман ;
+                  sh:message "глава принадлежит ровно одному роману" ] .
+
+hp:ФормаРомана a sh:NodeShape ;
+    sh:targetClass hp:Роман ;
+    sh:property [ sh:path hp:номер ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ; sh:maxInclusive 7 ] ;
+    sh:property [ sh:path [ sh:inversePath hp:глава_романа ] ; sh:minCount 17 ;
+                  sh:message "в романе не меньше 17 глав" ] .
+
+hp:ФормаСемейныхСвязей a sh:NodeShape ;
+    sh:targetSubjectsOf hp:родитель ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "родитель и ребёнок не могут быть записаны супругами" ;
+        sh:prefixes hp: ;
+        sh:select """SELECT $this ?value WHERE { $this hp:родитель ?value . { $this hp:супруг ?value } UNION { ?value hp:супруг $this } }""" ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "персонаж не может быть родителем своего родителя" ;
+        sh:prefixes hp: ;
+        sh:select """SELECT $this ?value WHERE { $this hp:родитель ?value . ?value hp:родитель $this }""" ] .
+
+hp: sh:declare [ sh:prefix "hp" ; sh:namespace "http://kurs.vmk.msu/hp#"^^xsd:anyURI ] .

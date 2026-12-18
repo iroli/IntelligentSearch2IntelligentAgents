@@ -1,0 +1,6 @@
+Goose:  1.50.0 | модель: yandexgpt-5.1 | сервер: hp-kg | папка: /home/oli/D/AGENTS/КУРС_МГУ_лекции/practice3
+
+    __( O)>  ● new session · openai gpt://<каталог>/yandexgpt-5.1
+   \____)    20261218_3 · /home/oli/D/AGENTS/КУРС_МГУ_лекции/practice3
+     L L     goose is ready
+В данных ответа нет
