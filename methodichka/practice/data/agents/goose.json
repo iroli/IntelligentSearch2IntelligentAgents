@@ -1,0 +1,99 @@
+{
+ "version": "1.50.0",
+ "methods": [
+  {
+   "method": "server/discover",
+   "error": -32601
+  },
+  {
+   "method": "initialize",
+   "asked": "2025-11-25",
+   "agreed": "2025-11-25"
+  },
+  {
+   "method": "tools/list",
+   "tools": [
+    "search_vectors",
+    "search_words",
+    "get_record",
+    "graph_deps",
+    "sparql_query",
+    "check_consistency",
+    "ready_articles",
+    "validate_data",
+    "article_reviews",
+    "verify_answer"
+   ]
+  },
+  {
+   "method": "tools/call",
+   "name": "graph_deps",
+   "output": {
+    "запись": "R65",
+    "запрос SPARQL": "SELECT DISTINCT ?d WHERE { rv:R65 rv:зависит_от ?d }",
+    "уровни": "один шаг",
+    "зависит_от": [
+     {
+      "запись": "S06",
+      "название": "Раздел 6. Порядок рецензирования"
+     },
+     {
+      "запись": "R61",
+      "название": "6.1 Число рецензий"
+     },
+     {
+      "запись": "R64",
+      "название": "6.4 Ответ на замечания"
+     },
+     {
+      "запись": "T10",
+      "название": "Решение"
+     }
+    ]
+   }
+  },
+  {
+   "method": "tools/call",
+   "name": "verify_answer",
+   "output": {
+    "итог": "принят",
+    "ссылки": [
+     "S06",
+     "R61",
+     "R64",
+     "T10"
+    ],
+    "подтверждены протоколом": [
+     "S06",
+     "R61",
+     "R64",
+     "T10"
+    ],
+    "нет в протоколе": [],
+    "атрибуция": {
+     "предложений со ссылкой": 1,
+     "обоснованы источником": 0
+    },
+    "замечания": []
+   }
+  }
+ ],
+ "visible": [
+  "kurs__article_reviews",
+  "kurs__check_consistency",
+  "kurs__get_record",
+  "kurs__graph_deps",
+  "kurs__ready_articles",
+  "kurs__search_vectors",
+  "kurs__search_words",
+  "kurs__sparql_query",
+  "kurs__validate_data",
+  "kurs__verify_answer"
+ ],
+ "requests": 3,
+ "instruction": 3891,
+ "sent_rules": true,
+ "question": "На какие положения непосредственно опирается требование 6.5?",
+ "answer": "Пункт 6.5 опирается на раздел [S06], требования [R61], [R64] и термин [T10].",
+ "seen": true
+}

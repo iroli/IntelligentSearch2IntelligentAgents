@@ -1,0 +1,183 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "search_vectors",
+   "description": "Поиск по смыслу (BGE-M3) по 31 записи положения о статьях. На 16 запросах к положению NDCG@10 = 0,92, средний обратный ранг 1,0. Находит запись и тогда, когда у вопроса и записи нет общих слов. Выдача не бывает пустой: последние места часто чужие.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "запрос словами"
+     },
+     "k": {
+      "type": "integer",
+      "description": "сколько записей вернуть, по умолчанию 5"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_words",
+   "description": "Поиск по словам (BM25F, название с весом 2) по 31 записи положения. На тех же 16 запросах NDCG@10 = 0,75. Находит номера пунктов, термины и редкие слова. На вопросе своими словами может не найти ничего нужного: на запросе о сроке подготовки отзыва NDCG@10 = 0.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "запрос словами"
+     },
+     "k": {
+      "type": "integer",
+      "description": "сколько записей вернуть, по умолчанию 5"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_record",
+   "description": "Полный текст записи положения по номеру: R66 (требование 6.6), S06 (раздел 6), T10 (термин). Поиск возвращает только названия, формулировку даёт этот инструмент.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "record_id": {
+      "type": "string",
+      "description": "номер записи, например R66"
+     }
+    },
+    "required": [
+     "record_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "graph_deps",
+   "description": "Записи положения, от которых зависит запись: запрос SPARQL к графу связей «зависит от». all_levels=false даёт один шаг, true даёт всю цепочку (путь зависит_от+). Для R65 один шаг даёт 4 записи, цепочка 14.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "record_id": {
+      "type": "string",
+      "description": "номер записи, например R65"
+     },
+     "all_levels": {
+      "type": "boolean",
+      "description": "true: вся цепочка зависимостей"
+     }
+    },
+    "required": [
+     "record_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sparql_query",
+   "description": "Запрос SPARQL SELECT или ASK к графу онтологии, префикс rv: подставляется сам. Классы: rv:Статья, rv:Рецензия, rv:Рецензент, rv:Организация, rv:Раздел, rv:Термин, rv:Требование. Свойства: rv:на_статью, rv:рецензент, rv:из_организации, rv:организация_авторов, rv:зависит_от, rv:назначено, rv:сдано, rv:срок, rv:оценка, rv:шкала, rv:ответ_авторов. Индивиды: статьи P1–P8, рецензии рец_P5_Rv3, записи R66, S06, T10. Возвращает не больше 20 строк. Для зависимостей проще graph_deps.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "текст запроса SPARQL"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "check_consistency",
+   "description": "Проверка непротиворечивости онтологии машиной вывода Pellet. Если запись противоречива, выводам о статьях верить нельзя.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ready_articles",
+   "description": "Статьи, которые машина вывода относит к классу «готовая к решению» после замыкания мира, и причины для остальных статей (6.1, 6.2, 6.5). Срок рецензирования 6.6 машина не проверяет: его проверяет validate_data.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "validate_data",
+   "description": "Проверка журнала рецензий формами SHACL: отчёт с нарушениями, номером требования положения и строгостью. Violation означает, что статью нельзя выносить на решение, Warning только предупреждает.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "article_reviews",
+   "description": "Строки журнала рецензий по статье: рецензент и его организация, даты назначения и сдачи, дни до сдачи, срок по 6.6, оценка, шкала, ответ авторов.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "article": {
+      "type": "string",
+      "description": "статья P1–P8"
+     }
+    },
+    "required": [
+     "article"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "verify_answer",
+   "description": "Проверка ответа перед отправкой: каждый номер в квадратных скобках должен встретиться в результатах инструментов этого сеанса, для вопроса о готовности статей строка «Готовы к решению: …» сверяется с ready_articles и validate_data. Передай полный текст ответа и исправь ответ по замечаниям.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "answer": {
+      "type": "string",
+      "description": "полный текст ответа"
+     }
+    },
+    "required": [
+     "answer"
+    ]
+   }
+  }
+ }
+]

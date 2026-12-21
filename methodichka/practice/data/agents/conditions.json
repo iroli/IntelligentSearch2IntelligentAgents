@@ -1,0 +1,12 @@
+{
+ "server": "0.18.3",
+ "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+ "model": "qwen3:1.7b",
+ "temperature": 0,
+ "max_tokens": 1500,
+ "steps": 12,
+ "reasoning_effort": "none",
+ "seed": 42,
+ "transport": "Chat Completions",
+ "ограничение": "При прямом запросе SPARQL доступны только заданные формы с одним ребром"
+}

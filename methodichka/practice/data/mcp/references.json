@@ -1,0 +1,111 @@
+{
+  "sample": {
+    "date": "2026-12-11",
+    "chars": 11225,
+    "fields": 62,
+    "row": [
+      "W7248318576",
+      "2026",
+      "Google DeepMind",
+      "Lean 4 formalization of \"The q-Binomial Coefficient for Negative Arguments and Some q-Binomial Summation Identities\" (arXiv:2211.08256)",
+      "Formal Papers",
+      "без DOI",
+      "цитирований 0"
+    ],
+    "count": 14204
+  },
+  "works": {
+    "10.1038/s41586-025-09833-y": [
+      "W4416186944",
+      "2025",
+      "Thomas Hubert и др.",
+      "Olympiad-level formal mathematical reasoning with reinforcement learning",
+      "Nature",
+      "doi:10.1038/s41586-025-09833-y",
+      "цитирований 414"
+    ],
+    "10.48550/arxiv.2305.14325": [
+      "W4378509427",
+      "2024",
+      "Yilun Du и др.",
+      "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+      "International Conference on Machine Learning",
+      "doi:10.48550/arxiv.2305.14325",
+      "цитирований 3097"
+    ],
+    "10.1007/s10817-024-09999-1": 404,
+    "10.48550/arxiv.2405.14333": [
+      "W4398796786",
+      "2024",
+      "Huajian Xin и др.",
+      "DeepSeek-Prover: Advancing Theorem Proving in LLMs through Large-Scale Synthetic Data",
+      "arXiv",
+      "doi:10.48550/arxiv.2405.14333",
+      "цитирований 348"
+    ],
+    "10.48550/arxiv.2303.05771": [
+      "W4384158937",
+      "2023",
+      "Jie Zhu и др.",
+      "Automating Method Naming with Context-Aware Prompt-Tuning",
+      "IEEE International Conference on Program Comprehension (ICPC)",
+      "doi:10.1109/icpc58990.2023.00035",
+      "цитирований 19"
+    ],
+    "10.48550/arxiv.2310.00656": [
+      "W4387323780",
+      "2024",
+      "Haiming Wang и др.",
+      "LEGO-Prover: Neural Theorem Proving with Growing Libraries",
+      "International Conference on Learning Representations",
+      "doi:10.48550/arxiv.2310.00656",
+      "цитирований 196"
+    ]
+  },
+  "questions": [
+    {
+      "id": 2,
+      "doi": "10.1038/s41586-025-09833-y",
+      "title": "Olympiad-level formal mathematical reasoning with reinforcement learning",
+      "date": "2026-11-30",
+      "chars": 225,
+      "cited": 375
+    },
+    {
+      "id": 3,
+      "doi": "10.48550/arxiv.2305.14325",
+      "title": "Improving factuality and reasoning in language models through multiagent debate",
+      "date": "2026-11-30",
+      "chars": 265,
+      "cited": 3000
+    },
+    {
+      "id": 4,
+      "doi": "10.1007/s10817-024-09999-1",
+      "title": "Formal proofs of binomial identities with large language models",
+      "date": "2026-11-30",
+      "chars": 85,
+      "cited": null
+    },
+    {
+      "id": 5,
+      "doi": "10.48550/arxiv.2405.14333",
+      "title": "LEGO-Prover: neural theorem proving with growing libraries",
+      "date": "2026-11-30",
+      "chars": 231,
+      "cited": 338
+    }
+  ],
+  "sent": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "order": [
+    4,
+    2,
+    3,
+    5
+  ]
+}

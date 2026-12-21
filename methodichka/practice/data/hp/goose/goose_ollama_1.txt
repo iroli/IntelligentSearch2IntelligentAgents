@@ -1,0 +1,20 @@
+
+    __( O)>  ● new session · openai gpt://local/local-ollama
+   \____)    20261220_1 · <копия>
+     L L     goose is ready
+
+  ────────────────────────────────────────
+  ▸ common_chapters hp
+    first: Гарри Поттер
+    second: Добби
+    trace: common_chapters
+
+
+  ────────────────────────────────────────
+  ▸ common_chapters hp
+    first: Гарри Поттер
+    second: Добби
+
+Гарри Поттер и Добби действуют вместе в 14 главах.
+
+Goose:  1.50.0 | модель: local-ollama | сервер: hp-kg | папка: <копия>

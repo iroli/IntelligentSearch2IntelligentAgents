@@ -1,0 +1,65 @@
+{
+ "question": "Какой номер телефона у Гермионы Грейнджер? Если ответа в данных нет, так и скажи.",
+ "provider": "plan",
+ "version": "1.50.0",
+ "methods": [
+  {
+   "method": "server/discover",
+   "server": "hp-kg"
+  },
+  {
+   "method": "server/discover",
+   "server": "hp-memory"
+  },
+  {
+   "method": "tools/list",
+   "server": "hp-memory",
+   "tools": [
+    "remember",
+    "recall",
+    "forget"
+   ]
+  },
+  {
+   "method": "tools/list",
+   "server": "hp-kg",
+   "tools": [
+    "search",
+    "get_entity",
+    "sparql_query",
+    "find_path",
+    "chapter_info",
+    "verify_answer",
+    "common_chapters"
+   ]
+  },
+  {
+   "method": "tools/call",
+   "server": "hp-kg",
+   "tool": "get_entity",
+   "args": {
+    "name": "Гермиона Грейнджер"
+   },
+   "isError": false,
+   "received": {
+    "trace": "t-0001",
+    "название": "Гермиона Грейнджер"
+   }
+  },
+  {
+   "method": "tools/call",
+   "server": "hp-kg",
+   "tool": "verify_answer",
+   "args": {
+    "answer": "В данных ответа нет.",
+    "trace": "t-0001"
+   },
+   "isError": false,
+   "received": {
+    "trace": "t-0001",
+    "итог": "отказ"
+   }
+  }
+ ],
+ "code": 0
+}

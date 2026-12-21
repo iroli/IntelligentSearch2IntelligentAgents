@@ -1,0 +1,18 @@
+@prefix : <http://example.org/zachet.owl#> .
+@prefix ex: <http://example.org/shapes#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Дополнение редакции. Исходные проверки из shapes.ttl продолжают действовать.
+ex:Заполненность a sh:NodeShape ;
+    sh:targetClass :Сдача ;
+    sh:property [
+        sh:path :балл ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "3.3. Для расчёта суммы нужен один балл за каждую работу."@ru
+    ], [
+        sh:path :срок ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ;
+        sh:message "3.2. Укажите одну предельную дату."@ru
+    ], [
+        sh:path :сдано ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ;
+        sh:message "3.2. Для сданной работы нужна одна дата сдачи."@ru
+    ] .

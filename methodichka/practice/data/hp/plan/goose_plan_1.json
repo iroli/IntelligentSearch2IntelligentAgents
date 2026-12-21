@@ -1,0 +1,66 @@
+{
+ "question": "В скольких главах действуют вместе Гарри Поттер и Добби? Используй common_chapters с first «Гарри Поттер» и second «Добби». Проверь ответ через verify_answer с trace из результата. Ответь одним предложением вида «Гарри Поттер и Добби действуют вместе в N главах.»",
+ "provider": "plan",
+ "version": "1.50.0",
+ "methods": [
+  {
+   "method": "server/discover",
+   "server": "hp-memory"
+  },
+  {
+   "method": "server/discover",
+   "server": "hp-kg"
+  },
+  {
+   "method": "tools/list",
+   "server": "hp-kg",
+   "tools": [
+    "search",
+    "get_entity",
+    "sparql_query",
+    "find_path",
+    "chapter_info",
+    "verify_answer",
+    "common_chapters"
+   ]
+  },
+  {
+   "method": "tools/list",
+   "server": "hp-memory",
+   "tools": [
+    "remember",
+    "recall",
+    "forget"
+   ]
+  },
+  {
+   "method": "tools/call",
+   "server": "hp-kg",
+   "tool": "common_chapters",
+   "args": {
+    "first": "Гарри Поттер",
+    "second": "Добби"
+   },
+   "isError": false,
+   "received": {
+    "trace": "t-0001",
+    "число": 14
+   }
+  },
+  {
+   "method": "tools/call",
+   "server": "hp-kg",
+   "tool": "verify_answer",
+   "args": {
+    "answer": "Гарри Поттер и Добби действуют вместе в 14 главах.",
+    "trace": "t-0001"
+   },
+   "isError": false,
+   "received": {
+    "trace": "t-0001",
+    "итог": "принят"
+   }
+  }
+ ],
+ "code": 0
+}

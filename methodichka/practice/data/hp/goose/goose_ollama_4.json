@@ -1,0 +1,53 @@
+{
+ "question": "На каком факультете учился Гарри Поттер? Выполни ровно два действия. 1. Вызови hp__get_entity(name='Гарри Поттер') без trace. 2. Вызови hp__verify_answer, передай answer с полным предложением и trace из первого шага. После второго действия напиши проверенный ответ дословно.",
+ "provider": "ollama",
+ "version": "1.50.0",
+ "model": "qwen3:1.7b",
+ "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+ "service": "0.18.3",
+ "seed": 42,
+ "temperature": 0,
+ "completions": [
+  {
+   "messages": 2,
+   "tools": 10
+  },
+  {
+   "messages": 2,
+   "tools": 0
+  }
+ ],
+ "methods": [
+  {
+   "method": "server/discover",
+   "server": "hp-memory"
+  },
+  {
+   "method": "server/discover",
+   "server": "hp-kg"
+  },
+  {
+   "method": "tools/list",
+   "server": "hp-kg",
+   "tools": [
+    "search",
+    "get_entity",
+    "sparql_query",
+    "find_path",
+    "chapter_info",
+    "verify_answer",
+    "common_chapters"
+   ]
+  },
+  {
+   "method": "tools/list",
+   "server": "hp-memory",
+   "tools": [
+    "remember",
+    "recall",
+    "forget"
+   ]
+  }
+ ],
+ "code": 0
+}

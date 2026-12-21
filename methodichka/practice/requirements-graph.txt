@@ -1,0 +1,7 @@
+# Дополнительные упражнения с онтологиями и графами. Python 3.11, Java 17 для Pellet.
+rdflib==7.6.0
+owlrl==7.6.2
+pyshacl==0.31.0
+owlready2==0.46
+nltk==3.8.1
+networkx==3.6.1

@@ -1,0 +1,9 @@
+{"task": "ответ по трём найденным документам", "inputs": "a31b39f49c7888c9d030fe47cd9f1188f80df2fb72b770575a01ac873f8a89a7", "model": "qwen3:1.7b", "options": {"temperature": 0, "seed": 42, "num_ctx": 8192}, "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7", "think": false, "server": "0.18.3"}
+{"key": "d01", "request": "5dec1e3d68d7219b563567deb886a0f3420582e81abfedd8aef733830d807244", "answer": "R31,R32,R33", "stop": "stop", "tokens_in": 294, "tokens_out": 10, "seconds": 0.278}
+{"key": "d02", "request": "a12926d5b6525ecfa6701f2fdd8a0a6ff566a8be5ce4106f311ac50dfd8a09df", "answer": "T3", "stop": "stop", "tokens_in": 194, "tokens_out": 3, "seconds": 0.146}
+{"key": "d03", "request": "409e4abdfdde0a14be075832af11438e0f05937f1c66fe1f54d1a11059cda210", "answer": "R31", "stop": "stop", "tokens_in": 191, "tokens_out": 4, "seconds": 0.152}
+{"key": "d04", "request": "6a6aa7a2fd8dd5be6709d310a301f64ef83d6c0e93e2b1672dc7aa2bc9bd217e", "answer": "T1,T2", "stop": "stop", "tokens_in": 244, "tokens_out": 5, "seconds": 0.201}
+{"key": "d05", "request": "9f9f74a05d0610d31d73f6faf902f566ff6cde9eb162bf676a33f36acf98c66b", "answer": "T4", "stop": "stop", "tokens_in": 191, "tokens_out": 3, "seconds": 0.151}
+{"key": "d06", "request": "f930577e02b4f5f3b54691c0af5aaedc2e0bc85018c24e56cca128851450dee9", "answer": "T2", "stop": "stop", "tokens_in": 204, "tokens_out": 3, "seconds": 0.145}
+{"key": "d07", "request": "988a5d0fdda92bff96a6b9304706c4e7ffb57c0d990b79cc48562081627dfc65", "answer": "R33, R34", "stop": "stop", "tokens_in": 262, "tokens_out": 8, "seconds": 0.233}
+{"key": "d08", "request": "f8c5d2432c6a19a363a9e3c40600c85c247810e0f5d5b19b0db0951bbf74d962", "answer": "R31", "stop": "stop", "tokens_in": 196, "tokens_out": 4, "seconds": 0.157}

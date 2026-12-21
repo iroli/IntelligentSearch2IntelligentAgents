@@ -1,0 +1,923 @@
+{
+  "review": {
+    "documents": [
+      "S01",
+      "S02",
+      "S03",
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "S05",
+      "R51",
+      "R52",
+      "R53",
+      "R54",
+      "S06",
+      "R61",
+      "R62",
+      "R63",
+      "R64",
+      "R65",
+      "R66",
+      "S08",
+      "R81",
+      "R82",
+      "R83",
+      "R91"
+    ],
+    "questions": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08",
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14",
+      "q15",
+      "q16"
+    ],
+    "order": [
+      "название",
+      "формулировка"
+    ],
+    "input_files": {
+      "corpus_Aprime_standards.csv": "686867f8ed6a36a2967dcfb6d38a38ed7bc99663d83a9239d4edbd72973cc4cd",
+      "queries_Aprime.csv": "9537942c385fbb98bee60d688ee7d1e7b13f6ff3a44b46eef325ea51ca9ff088"
+    },
+    "matrices": {
+      "review-minilm.npy": {
+        "dimensions": [
+          31,
+          384
+        ],
+        "sha256": "68f92e752f47107270b713b4154ae0ab6ea025e0b8395f8511d583af556e1fd8",
+        "source": "повторное кодирование"
+      },
+      "review-minilm-q.npy": {
+        "dimensions": [
+          16,
+          384
+        ],
+        "sha256": "c8ac4885cc84a2508b41ee74944a473265cba96adaf025acc993636c08f10070",
+        "source": "повторное кодирование"
+      },
+      "review-scirus.npy": {
+        "dimensions": [
+          31,
+          312
+        ],
+        "sha256": "32a734169c7342cb1948602f10952a9c725001087d71a95e0e254177f53473e4",
+        "source": "повторное кодирование"
+      },
+      "review-scirus-q.npy": {
+        "dimensions": [
+          16,
+          312
+        ],
+        "sha256": "d473fc7d6f995b7157a42bcca933f96ceaf5bc060c2f5bff83bbd7552cfbed8c",
+        "source": "повторное кодирование"
+      },
+      "review-bgem3.npy": {
+        "dimensions": [
+          31,
+          1024
+        ],
+        "sha256": "e9b98f505ad2efc7a9ac9d97ec74e2e517c8c3f345b10f95e5b7e568aa44e24a",
+        "source": "lecture_7/data/emb_reg_bgem3.npy"
+      },
+      "review-bgem3-q.npy": {
+        "dimensions": [
+          16,
+          1024
+        ],
+        "sha256": "84ac98ecd8721878ff19fa6c173ff2e7a67d69ff2771feda57e6a51be71dbe5f",
+        "source": "lecture_7/data/emb_reg_q_bgem3.npy"
+      },
+      "review-e5-plain.npy": {
+        "dimensions": [
+          16,
+          384
+        ],
+        "sha256": "eb7337df9744622224bbf58175763fcca8f95c93c8fff74d48f288df58b6b2a8",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, вопрос без префикса"
+      },
+      "review-e5-q.npy": {
+        "dimensions": [
+          16,
+          384
+        ],
+        "sha256": "d2f35db76d4feea4eb23ffc3526bba07ce5e6770d85014617e2e7b1d88e3ef59",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, query: "
+      },
+      "review-e5.npy": {
+        "dimensions": [
+          31,
+          384
+        ],
+        "sha256": "f60bd12ea402c06c7a2c06d76754aa178a4fb22091120c7d289b8e1dea5e1163",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, passage: "
+      }
+    }
+  },
+  "geometry": {
+    "documents": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A21",
+      "A22",
+      "A23",
+      "A24",
+      "A25",
+      "A26",
+      "A27",
+      "A28",
+      "A29",
+      "A30"
+    ],
+    "questions": [
+      "a01",
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06",
+      "a07",
+      "a08",
+      "a09",
+      "a10"
+    ],
+    "order": [
+      "название",
+      "формулировка"
+    ],
+    "input_files": {
+      "corpus_A_planimetry.csv": "33b9766d3c2321d1d2616c1564f173ba1bee150c704891fd9f33ac54244e8eb7",
+      "queries_A.csv": "563b163775c348d70e50f417360feeb3b38e1d71dc0914979652a10b03a978c4"
+    },
+    "matrices": {
+      "geometry-minilm.npy": {
+        "dimensions": [
+          30,
+          384
+        ],
+        "sha256": "7c818abd4997fd6e0bad2b53dc922744854b0fd277946b42945930cf71366e45",
+        "source": "повторное кодирование"
+      },
+      "geometry-minilm-q.npy": {
+        "dimensions": [
+          10,
+          384
+        ],
+        "sha256": "ca2eec73b4119412b3d91bdf6d5f84bc952512167026d8953952aac4ee460215",
+        "source": "повторное кодирование"
+      },
+      "geometry-scirus.npy": {
+        "dimensions": [
+          30,
+          312
+        ],
+        "sha256": "8152445c3b08246670b915f5c6cda1858cc17c67e8d5faaeaf1935ba4feba173",
+        "source": "повторное кодирование"
+      },
+      "geometry-scirus-q.npy": {
+        "dimensions": [
+          10,
+          312
+        ],
+        "sha256": "23aecb0c508ba5a3f23600c28a9ed3bc02b3ad5f9e8bec008e0fb75e03297f01",
+        "source": "повторное кодирование"
+      },
+      "geometry-bgem3.npy": {
+        "dimensions": [
+          30,
+          1024
+        ],
+        "sha256": "5f72eeb915da9e76bd85b64b0efdf060bf47349390280c7742caa5c07c3365c5",
+        "source": "повторное кодирование"
+      },
+      "geometry-bgem3-q.npy": {
+        "dimensions": [
+          10,
+          1024
+        ],
+        "sha256": "c0368f87a4fb74ce0ff8fb238fd873c2a638c79ad5c17558e750c82890be6bde",
+        "source": "повторное кодирование"
+      },
+      "geometry-e5-plain.npy": {
+        "dimensions": [
+          10,
+          384
+        ],
+        "sha256": "60341e448590167261fa06137b2445d582ed867abf7f4754eedc803cde4a7872",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, вопрос без префикса"
+      },
+      "geometry-e5-q.npy": {
+        "dimensions": [
+          10,
+          384
+        ],
+        "sha256": "ac64558641b0c10a773d12deb0a05547b3342b11e1705a05206c59b014632dcc",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, query: "
+      },
+      "geometry-e5.npy": {
+        "dimensions": [
+          30,
+          384
+        ],
+        "sha256": "1fe3ba6c77904b8bc7921bddca973ab045d59c8f7837645c66be9b54e4f39b47",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, passage: "
+      }
+    }
+  },
+  "onegin": {
+    "documents": [
+      "1.I",
+      "1.II",
+      "1.III",
+      "1.IV",
+      "1.V",
+      "1.VI",
+      "1.VII",
+      "1.VIII",
+      "1.X",
+      "1.XI",
+      "1.XII",
+      "1.XV",
+      "1.XVI",
+      "1.XVII",
+      "1.XVIII",
+      "1.XIX",
+      "1.XX",
+      "1.XXI",
+      "1.XXII",
+      "1.XXIII",
+      "1.XXIV",
+      "1.XXV",
+      "1.XXVI",
+      "1.XXVII",
+      "1.XXVIII",
+      "1.XXIX",
+      "1.XXX",
+      "1.XXXI",
+      "1.XXXII",
+      "1.XXXIII",
+      "1.XXXIV",
+      "1.XXXV",
+      "1.XXXVI",
+      "1.XXXVII",
+      "1.XXXVIII",
+      "1.XLII",
+      "1.XLIII",
+      "1.XLIV",
+      "1.XLV",
+      "1.XLVI",
+      "1.XLVII",
+      "1.XLVIII",
+      "1.XLIX",
+      "1.L",
+      "1.LI",
+      "1.LII",
+      "1.LIII",
+      "1.LIV",
+      "1.LV",
+      "1.LVI",
+      "1.LVII",
+      "1.LVIII",
+      "1.LIX",
+      "1.LX",
+      "2.I",
+      "2.II",
+      "2.III",
+      "2.IV",
+      "2.V",
+      "2.VI",
+      "2.VII",
+      "2.VIII",
+      "2.IX",
+      "2.X",
+      "2.XI",
+      "2.XII",
+      "2.XIII",
+      "2.XIV",
+      "2.XV",
+      "2.XVI",
+      "2.XVII",
+      "2.XVIII",
+      "2.XIX",
+      "2.XX",
+      "2.XXI",
+      "2.XXII",
+      "2.XXIII",
+      "2.XXIV",
+      "2.XXV",
+      "2.XXVI",
+      "2.XXVII",
+      "2.XXVIII",
+      "2.XXIX",
+      "2.XXX",
+      "2.XXXI",
+      "2.XXXII",
+      "2.XXXIII",
+      "2.XXXIV",
+      "2.XXXV",
+      "2.XXXVI",
+      "2.XXXVII",
+      "2.XXXVIII",
+      "2.XXXIX",
+      "2.XL",
+      "3.I",
+      "3.II",
+      "3.III",
+      "3.IV",
+      "3.V",
+      "3.VI",
+      "3.VII",
+      "3.VIII",
+      "3.IX",
+      "3.X",
+      "3.XI",
+      "3.XII",
+      "3.XIII",
+      "3.XIV",
+      "3.XV",
+      "3.XVI",
+      "3.XVII",
+      "3.XVIII",
+      "3.XIX",
+      "3.XX",
+      "3.XXI",
+      "3.XXII",
+      "3.XXIII",
+      "3.XXIV",
+      "3.XXV",
+      "3.XXVI",
+      "3.XXVII",
+      "3.XXVIII",
+      "3.XXIX",
+      "3.XXX",
+      "3.XXXI",
+      "3.ПТ",
+      "3.XXXII",
+      "3.XXXIII",
+      "3.XXXIV",
+      "3.XXXV",
+      "3.XXXVI",
+      "3.XXXVII",
+      "3.XXXVIII",
+      "3.XXXIX",
+      "3.XL",
+      "3.XLI",
+      "4.VII",
+      "4.VIII",
+      "4.IX",
+      "4.X",
+      "4.XI",
+      "4.XII",
+      "4.XIII",
+      "4.XIV",
+      "4.XV",
+      "4.XVI",
+      "4.XVII",
+      "4.XVIII",
+      "4.XIX",
+      "4.XX",
+      "4.XXI",
+      "4.XXII",
+      "4.XXIII",
+      "4.XXIV",
+      "4.XXV",
+      "4.XXVI",
+      "4.XXVII",
+      "4.XXVIII",
+      "4.XXIX",
+      "4.XXX",
+      "4.XXXI",
+      "4.XXXII",
+      "4.XXXIII",
+      "4.XXXIV",
+      "4.XXXV",
+      "4.XL",
+      "4.XLI",
+      "4.XLII",
+      "4.XLIII",
+      "4.XLIV",
+      "4.XLV",
+      "4.XLVI",
+      "4.XLVII",
+      "4.XLVIII",
+      "4.XLIX",
+      "4.L",
+      "4.LI",
+      "5.I",
+      "5.II",
+      "5.III",
+      "5.IV",
+      "5.V",
+      "5.VI",
+      "5.VII",
+      "5.VIII",
+      "5.IX",
+      "5.X",
+      "5.XI",
+      "5.XII",
+      "5.XIII",
+      "5.XIV",
+      "5.XV",
+      "5.XVI",
+      "5.XVII",
+      "5.XVIII",
+      "5.XIX",
+      "5.XX",
+      "5.XXI",
+      "5.XXII",
+      "5.XXIII",
+      "5.XXIV",
+      "5.XXV",
+      "5.XXVI",
+      "5.XXVII",
+      "5.XXVIII",
+      "5.XXIX",
+      "5.XXX",
+      "5.XXXI",
+      "5.XXXII",
+      "5.XXXIII",
+      "5.XXXIV",
+      "5.XXXV",
+      "5.XXXVI",
+      "5.XL",
+      "5.XLI",
+      "5.XLII",
+      "5.XLV",
+      "6.I",
+      "6.II",
+      "6.III",
+      "6.IV",
+      "6.V",
+      "6.VI",
+      "6.VII",
+      "6.VIII",
+      "6.IX",
+      "6.X",
+      "6.XI",
+      "6.XII",
+      "6.XIII",
+      "6.XIV",
+      "6.XVIII",
+      "6.XIX",
+      "6.XX",
+      "6.XXI",
+      "6.XXII",
+      "6.XXIII",
+      "6.XXIV",
+      "6.XXV",
+      "6.XXVI",
+      "6.XXVII",
+      "6.XXVIII",
+      "6.XXIX",
+      "6.XXX",
+      "6.XXXI",
+      "6.XXXII",
+      "6.XXXIII",
+      "6.XXXIV",
+      "6.XXXV",
+      "6.XXXVI",
+      "6.XXXVII",
+      "6.XL",
+      "6.XLI",
+      "6.XLII",
+      "6.XLIII",
+      "6.XLIV",
+      "6.XLV",
+      "6.XLVI",
+      "7.I",
+      "7.II",
+      "7.III",
+      "7.IV",
+      "7.V",
+      "7.VI",
+      "7.VII",
+      "7.XI",
+      "7.XII",
+      "7.XIII",
+      "7.XIV",
+      "7.XV",
+      "7.XVI",
+      "7.XVII",
+      "7.XVIII",
+      "7.XIX",
+      "7.XX",
+      "7.XXI",
+      "7.XXII",
+      "7.XXIII",
+      "7.XXIV",
+      "7.XXV",
+      "7.XXVI",
+      "7.XXVII",
+      "7.XXVIII",
+      "7.XXIX",
+      "7.XXX",
+      "7.XXXI",
+      "7.XXXII",
+      "7.XXXIII",
+      "7.XXXIV",
+      "7.XXXV",
+      "7.XXXVI",
+      "7.XXXVII",
+      "7.XXXVIII",
+      "7.XLI",
+      "7.XLII",
+      "7.XLIII",
+      "7.XLIV",
+      "7.XLV",
+      "7.XLVI",
+      "7.XLVII",
+      "7.XLVIII",
+      "7.XLIX",
+      "7.L",
+      "7.LI",
+      "7.LII",
+      "7.LIII",
+      "7.LIV",
+      "7.LV",
+      "8.I",
+      "8.II",
+      "8.III",
+      "8.IV",
+      "8.V",
+      "8.VI",
+      "8.VII",
+      "8.VIII",
+      "8.IX",
+      "8.X",
+      "8.XI",
+      "8.XII",
+      "8.XIII",
+      "8.XIV",
+      "8.XV",
+      "8.XVI",
+      "8.XVII",
+      "8.XVIII",
+      "8.XIX",
+      "8.XX",
+      "8.XXI",
+      "8.XXII",
+      "8.XXIII",
+      "8.XXIV",
+      "8.XXV",
+      "8.XXVI",
+      "8.XXVII",
+      "8.XXVIII",
+      "8.XXIX",
+      "8.XXX",
+      "8.XXXI",
+      "8.XXXII",
+      "8.ПО",
+      "8.XXXIII",
+      "8.XXXIV",
+      "8.XXXV",
+      "8.XXXVI",
+      "8.XXXVII",
+      "8.XXXVIII",
+      "8.XXXIX",
+      "8.XL",
+      "8.XLI",
+      "8.XLII",
+      "8.XLIII",
+      "8.XLIV",
+      "8.XLV",
+      "8.XLVI",
+      "8.XLVII",
+      "8.XLVIII",
+      "8.XLIX",
+      "8.L",
+      "8.LI"
+    ],
+    "questions": [
+      "o01",
+      "o02",
+      "o03",
+      "o04",
+      "o05",
+      "o06",
+      "o07",
+      "o08",
+      "o09",
+      "o10",
+      "o11",
+      "o12",
+      "o13",
+      "o14",
+      "o15",
+      "o16"
+    ],
+    "order": [
+      "название",
+      "текст"
+    ],
+    "input_files": {
+      "onegin_stanzas.csv": "281c7c49445fccfdc2879283379dfb2e18bee954f9226dc11c8adb011a6067b7",
+      "queries_onegin.csv": "c74a4370080a799db420a298ff1ae5be0f3b33fe1186957f06de6221be39d215"
+    },
+    "matrices": {
+      "onegin-minilm.npy": {
+        "dimensions": [
+          360,
+          384
+        ],
+        "sha256": "94cb438d30bb49d85ede4614055d258bfdbf06fe823e3fdefc3843f98c86bb5d",
+        "source": "lecture_6/data/emb_minilm.npy"
+      },
+      "onegin-minilm-q.npy": {
+        "dimensions": [
+          16,
+          384
+        ],
+        "sha256": "a1142108705056cfb28a02aebabd8cde1a39b03b92395c16359102b9668c6a96",
+        "source": "повторное кодирование"
+      },
+      "halves-owner.npy": {
+        "dimensions": [
+          720,
+          1
+        ],
+        "sha256": "6bb991240a2036d763888f1733b94c5fccdfd827846c258928e8734ad7007ab4",
+        "source": "номер текста с нуля"
+      },
+      "halves-minilm.npy": {
+        "dimensions": [
+          16,
+          720
+        ],
+        "sha256": "b8e702ad3e01eb803142c036ed1f0053f27eb42967dbe655c14cc7d4f62ccfa6",
+        "source": "косинусы каждого запроса со всеми фрагментами"
+      },
+      "windows-owner.npy": {
+        "dimensions": [
+          2287,
+          1
+        ],
+        "sha256": "f0934e5f0e6d5988bb491761d99a551a5ab901107f69a095e0d08c87e03eaa0b",
+        "source": "номер текста с нуля"
+      },
+      "windows-minilm.npy": {
+        "dimensions": [
+          16,
+          2287
+        ],
+        "sha256": "1b2189c4c2810446d2bf65f5bd8e43ddb0d34ca7c094f2e98debdaac0be6b751",
+        "source": "косинусы каждого запроса со всеми фрагментами"
+      },
+      "onegin-scirus.npy": {
+        "dimensions": [
+          360,
+          312
+        ],
+        "sha256": "c3db48885d055bbadb28a224962af8d01e3b1b8e16893ed3f4504b8d2853b2fb",
+        "source": "lecture_6/data/emb_scirus.npy"
+      },
+      "onegin-scirus-q.npy": {
+        "dimensions": [
+          16,
+          312
+        ],
+        "sha256": "3b500ef4f7b992056f151e93889ee6b9b15cab1ff82b65dadf629303327ed0a9",
+        "source": "повторное кодирование"
+      },
+      "onegin-bgem3.npy": {
+        "dimensions": [
+          360,
+          1024
+        ],
+        "sha256": "61baafce7093f2669802c98d44b000bbd3ba25eb35a5257a814a8adfb3141144",
+        "source": "lecture_6/data/emb_bgem3.npy"
+      },
+      "onegin-bgem3-q.npy": {
+        "dimensions": [
+          16,
+          1024
+        ],
+        "sha256": "90c86f6504a1722c0d45bbe054fe7d61aca0762191fd47b5d2a981c3783346d5",
+        "source": "lecture_7/data/emb_onegin_q_bgem3.npy, первые 16 строк"
+      },
+      "halves-bgem3.npy": {
+        "dimensions": [
+          16,
+          720
+        ],
+        "sha256": "d0b816ed7c0fa481b6d3be232277f122f79932014611551d9d209a61cd10e405",
+        "source": "косинусы каждого запроса со всеми фрагментами"
+      },
+      "windows-bgem3.npy": {
+        "dimensions": [
+          16,
+          2287
+        ],
+        "sha256": "aba0d2bbb533c33f97fd0b32cc814c129cc141ae58786a0a8517379105de142a",
+        "source": "косинусы каждого запроса со всеми фрагментами"
+      },
+      "onegin-bgem3-extra.npy": {
+        "dimensions": [
+          3,
+          1024
+        ],
+        "sha256": "73e952ffa2b529c64379551efed51e70b27312937faea589264edca8c404d398",
+        "source": "lecture_7/data/emb_onegin_q_bgem3.npy, после первых 16 строк"
+      },
+      "onegin-bgem3-local.npy": {
+        "dimensions": [
+          8,
+          1024
+        ],
+        "sha256": "38024b3b5dca3a14f84834f4e0e6ec1ecfc7b607470fa9971aacf7a7ad14141b",
+        "source": "Новый опыт. BGE-M3, графовые вопросы с пунктуацией, graph/questions.json"
+      },
+      "onegin-e5-plain.npy": {
+        "dimensions": [
+          16,
+          384
+        ],
+        "sha256": "9a5f076032e82ae0815bf2ce56caa6417130c15551f872779267626854190f10",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, вопрос без префикса"
+      },
+      "onegin-e5-q.npy": {
+        "dimensions": [
+          16,
+          384
+        ],
+        "sha256": "f1a16a3fc72aa339b20a3b73ba0b637370d942b99facddc1409e8ad7b27e1b69",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, query: "
+      },
+      "onegin-e5.npy": {
+        "dimensions": [
+          360,
+          384
+        ],
+        "sha256": "7fac3254c72832d7962addfa39451f5e102c1db3596cb5416f4043b18fbc6735",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, passage: "
+      }
+    },
+    "extra_questions": {
+      "x01": "Что привело к гибели Ленского",
+      "x02": "Почему Онегин стрелялся с Ленским",
+      "x03": "О каких сюжетных линиях рассказывает роман"
+    },
+    "local_questions": {
+      "z": "Кто такой Зарецкий?",
+      "g": "Кто такой Гильо?",
+      "f": "Кто такая Филипьевна?",
+      "k": "Кто муж Татьяны?",
+      "l": "Что привело к гибели Ленского?",
+      "t": "Что привело к последнему объяснению?",
+      "overview": "О каких сюжетных линиях рассказывает роман?",
+      "letters": "Чем похожи письма Татьяны и Онегина?"
+    }
+  },
+  "credit": {
+    "documents": [
+      "S1",
+      "S2",
+      "S3",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "R31",
+      "R32",
+      "R33",
+      "R34"
+    ],
+    "questions": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s08",
+      "s09",
+      "s10",
+      "s11",
+      "s12",
+      "s13",
+      "s14",
+      "s15"
+    ],
+    "order": [
+      "название",
+      "формулировка"
+    ],
+    "input_files": {
+      "credit/corpus.csv": "fa8110cdcf69cfc10ff9f834db96e09acf31156b6b7eb0140455799ad5dbfb5d",
+      "credit/queries.csv": "5e22bcb1c8b0bf4bcb40cc3476d82ae4d63d040903e4d76a11e2b64c4b8ca95a"
+    },
+    "matrices": {
+      "credit-minilm.npy": {
+        "dimensions": [
+          12,
+          384
+        ],
+        "sha256": "c4facb8bb1a1d7a9d25621348f3e73d605da0fcfd2bace7e263012541673e0f2",
+        "source": "повторное кодирование"
+      },
+      "credit-minilm-q.npy": {
+        "dimensions": [
+          15,
+          384
+        ],
+        "sha256": "dc121a8d81851ecb47c0926f24fa91a7cf72697a5ec8edaf34ec538ca8acbbf7",
+        "source": "повторное кодирование"
+      },
+      "credit-scirus.npy": {
+        "dimensions": [
+          12,
+          312
+        ],
+        "sha256": "5cfcc334f0eb799873b93d079567aec6a57a67b67b853b77558884abb91f54f3",
+        "source": "повторное кодирование"
+      },
+      "credit-scirus-q.npy": {
+        "dimensions": [
+          15,
+          312
+        ],
+        "sha256": "00d30e17f75b65742f99b4fd160bd7569466c12c089ef3db11dd9c23d8f30f39",
+        "source": "повторное кодирование"
+      },
+      "credit-bgem3.npy": {
+        "dimensions": [
+          12,
+          1024
+        ],
+        "sha256": "112d8ed72e9f57b4e94f35039141778056bdc4a7f5acf2aad948e41354267b90",
+        "source": "повторное кодирование"
+      },
+      "credit-bgem3-q.npy": {
+        "dimensions": [
+          15,
+          1024
+        ],
+        "sha256": "7ff413c75807a5c805acb351bcd24ceda2589b94e5ef73f10c2eb6a8a88e100d",
+        "source": "повторное кодирование"
+      },
+      "credit-e5-plain.npy": {
+        "dimensions": [
+          15,
+          384
+        ],
+        "sha256": "fe462156d480ebca422cd383faa2ad8b50a6afd900629c92775d49b0f24079a1",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, вопрос без префикса"
+      },
+      "credit-e5-q.npy": {
+        "dimensions": [
+          15,
+          384
+        ],
+        "sha256": "a1f76fb857d50ee1d6a9320522b506e22fdc1d05c5e5112f7dcbf59b95866c74",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, query: "
+      },
+      "credit-e5.npy": {
+        "dimensions": [
+          12,
+          384
+        ],
+        "sha256": "ea833457a7bf22d6a3c5156bb66bce4d6eb081bdf5877801417caf57af3bd118",
+        "source": "encode_demo.py e5, intfloat/multilingual-e5-small 614241f, passage: "
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix :    <http://example.org/review.owl#> .
+@prefix shp: <http://example.org/shapes#> .
+
+shp:Статья a sh:NodeShape ;
+    sh:targetClass :Статья ;
+    sh:property [
+        sh:path [ sh:inversePath :на_статью ] ;
+        sh:qualifiedValueShape [
+            sh:property [ sh:path :сдано ; sh:minCount 1 ]
+        ] ;
+        sh:qualifiedMinCount 2 ;
+        sh:message "6.5. Для решения нужны две сданные рецензии"
+    ] .
+
+shp:Статья sh:property [
+    sh:path ( [ sh:inversePath :на_статью ] :рецензент ) ;
+    sh:minCount 2 ;
+    sh:message "6.1. Назначено меньше двух рецензентов"
+] .

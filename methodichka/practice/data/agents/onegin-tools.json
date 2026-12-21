@@ -1,0 +1,128 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "search_words",
+   "description": "Поиск по словам (BM25F) по 360 строфам «Евгения Онегина». На 16 запросах лекции 5 NDCG@10 = 0,69. Находит цитаты и редкие слова. Пересказа своими словами не знает.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "запрос словами"
+     },
+     "k": {
+      "type": "integer",
+      "description": "сколько строф вернуть, по умолчанию 5"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_vectors",
+   "description": "Поиск по смыслу (BGE-M3, косинус). На тех же 16 запросах NDCG@10 = 0,65. Находит события и описания без общих слов. Плохо находит цитаты. Выдача не бывает пустой.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "запрос словами"
+     },
+     "k": {
+      "type": "integer",
+      "description": "сколько строф вернуть, по умолчанию 5"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "graph_search",
+   "description": "Поиск по связям графа знаний: события романа, их причины и ответы на письма. Распознаёт связи «ответ на» и «привело к». На вопросах о событиях с размеченными связями NDCG@10 от 0,69 до 1,0, в среднем по 16 запросам 0,25: цитат и описаний в графе нет, для них вызывай search_words и search_vectors.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "запрос словами"
+     },
+     "k": {
+      "type": "integer",
+      "description": "сколько строф вернуть, по умолчанию 5"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_stanza",
+   "description": "Полный текст строфы по обозначению «глава.строфа», например 4.XII или 3.ПТ.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "stanza_id": {
+      "type": "string",
+      "description": "обозначение строфы"
+     }
+    },
+    "required": [
+     "stanza_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sparql_query",
+   "description": "Запрос SPARQL SELECT или ASK к графу романа, префикс : подставляется сам. Классы: :Персонаж, :ГлавныйГерой, :Событие, :Объяснение, :Письмо, :Место, :Строфа. Свойства: :участник, :ответНа, :привелоК, :вСтрофах, :следует, :место, :автор, :адресат, :секундант, :друг, :сестра, :упомянут, :текст, :номер, rdfs:label. Возвращает не больше 20 строк.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "текст запроса SPARQL"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "verify_answer",
+   "description": "Проверка ответа перед отправкой: каждый номер в квадратных скобках должен встретиться в результатах инструментов этого сеанса, для вопроса о готовности статей строка «Готовы к решению: …» сверяется с ready_articles и validate_data. Передай полный текст ответа и исправь ответ по замечаниям.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "answer": {
+      "type": "string",
+      "description": "полный текст ответа"
+     }
+    },
+    "required": [
+     "answer"
+    ]
+   }
+  }
+ }
+]
